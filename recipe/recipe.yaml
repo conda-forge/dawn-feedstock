@@ -17,6 +17,7 @@ source:
       - 0002-Allow-overriding-the-path-to-khrplatform.h.patch
       # dawn_version.h is generated too late and not installed
       - 0003-Generate-and-install-dawn_version.h-before-use.patch
+      - 0004-Build-with-Vulkan-headers-older-than-1.4.367.patch
   - if: linux
     then:
       # The Khronos gl.xml that Dawn's OpenGL loader is generated from, put

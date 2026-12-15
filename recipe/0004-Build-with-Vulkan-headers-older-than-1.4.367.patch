@@ -1,0 +1,26 @@
+Build with Vulkan headers older than 1.4.367
+
+Dawn's DEPS pins Vulkan-Headers v1.4.370, and IsMesaDriver() lists the driver
+IDs VK_DRIVER_ID_RESERVED_31 to VK_DRIVER_ID_AURORA_BOREALIS that were added in
+1.4.367. Guard them with VK_HEADER_VERSION so Dawn builds against the older
+libvulkan-headers available on conda-forge. With older headers these enum
+values do not exist, so the switch stays exhaustive.
+
+Not upstream.
+
+--- a/src/dawn/native/vulkan/VulkanInfo.cpp
++++ b/src/dawn/native/vulkan/VulkanInfo.cpp
+@@ -120,11 +120,13 @@
+             case VK_DRIVER_ID_SAMSUNG_PROPRIETARY:
+             case VK_DRIVER_ID_VULKAN_SC_EMULATION_ON_VULKAN:
+             case VK_DRIVER_ID_APE_SOFT:
++#if VK_HEADER_VERSION >= 367
+             case VK_DRIVER_ID_RESERVED_31:
+             case VK_DRIVER_ID_APEX:
+             case VK_DRIVER_ID_NIKKI:
+             case VK_DRIVER_ID_MOMOTEN:
+             case VK_DRIVER_ID_AURORA_BOREALIS:
++#endif
+                 return false;
+         }
+     }
